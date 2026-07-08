@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PyPath — Python to Data Science</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head><body>
+<header><nav><b>PyPath</b><a href="#roadmap">Roadmap</a><a href="#courses">Courses</a><a href="#resources">PDF Library</a></nav>
+<section class="hero"><p class="eyebrow">LEARN • BUILD • GROW</p><h1>Python to Data Science<br><span>complete roadmap</span></h1><p>One guided learning space for beginners: Python, projects, analytics, machine learning and portfolio building.</p><a class="button" href="#roadmap">Start your journey ↓</a></section></header>
+<main>
+<section id="roadmap"><p class="eyebrow">YOUR PATH</p><h2>8-step learning roadmap</h2><div class="roadmap">
+{% for step in [("01","Computer basics","Files, terminal, VS Code, GitHub"),("02","Python basics","Syntax, variables, loops, functions"),("03","Python projects","CLI tools, APIs, automation"),("04","Data tools","NumPy, Pandas, Jupyter"),("05","Visualization","Matplotlib, charts, dashboards"),("06","Statistics","Probability, hypothesis testing"),("07","Machine learning","scikit-learn, models, evaluation"),("08","Portfolio","3 projects, GitHub, resume")] %}
+<article><div class="num">{{step[0]}}</div><h3>{{step[1]}}</h3><p>{{step[2]}}</p></article>{% endfor %}
+</div></section>
+<section id="courses"><p class="eyebrow">COURSE LIBRARY</p><h2>Structured courses</h2><div class="courses">{% for c in courses %}<article class="course"><span>{{c.level}}</span><h3>{{c.title}}</h3><ul>{% for l in c.lessons %}<li>{{l}}</li>{% endfor %}</ul><a href="{{c.link}}" target="_blank">Open learning resource →</a></article>{% endfor %}</div></section>
+<section id="resources" class="resources"><div><p class="eyebrow">YOUR MATERIALS</p><h2>Upload course PDFs</h2><p>Add your notes, ebooks, or course material. Only PDF files are accepted.</p><form action="/upload" method="post" enctype="multipart/form-data"><input type="file" name="pdf" accept=".pdf" required><button class="button" type="submit">Upload PDF</button></form>
+{% with messages=get_flashed_messages() %}{% for m in messages %}<p class="flash">{{m}}</p>{% endfor %}{% endwith %}</div>
+<div class="library"><h3>PDF Library</h3>{% if pdfs %}{% for pdf in pdfs %}<a class="pdf" target="_blank" href="{{url_for('pdf',name=pdf)}}">📄 {{pdf}}</a>{% endfor %}{% else %}<p>No PDFs uploaded yet.</p>{% endif %}</div></section>
+</main><footer>Built with Python, Flask, HTML, CSS and JavaScript.</footer>
+<script src="{{ url_for('static', filename='script.js') }}"></script></body></html>
